@@ -1,19 +1,28 @@
 <template>
   <div id="app">
-    <img alt="Vue logo" src="./assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
+    <p>hasPhysicalKeyboard</p>
+    <p>likelyVirtualOnly</p>
+    <p>anyFinePointer</p>
+    <p>anyHover</p>
+    <p>sawDesktopOnlyKey</p>
+    <p>{{ hasPhysicalKeyboard }}</p>
+    <p>{{ likelyVirtualOnly }}</p>
+    <p>{{ anyFinePointer }}</p>
+    <p>{{ anyHover }}</p>
+    <p>{{ sawDesktopOnlyKey }}</p>
   </div>
 </template>
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+import HelloWorld from "./components/HelloWorld.vue";
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
-}
+const {
+  hasPhysicalKeyboard, // boolean (heuristic)
+  likelyVirtualOnly, // boolean (heuristic)
+  anyFinePointer, // expose raw signals if you want
+  anyHover,
+  sawDesktopOnlyKey,
+} = useHasPhysicalKeyboard();
 </script>
 
 <style>
