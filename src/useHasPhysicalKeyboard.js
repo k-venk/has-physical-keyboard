@@ -18,7 +18,7 @@ export function useHasPhysicalKeyboard() {
   // Heuristic 2: we've seen "desktop-ish" key events at least once
   const sawDesktopOnlyKey = ref(false);
 
-  const desktopOnlyKeySet = new Set<string>([
+  const desktopOnlyKeySet = new Set([
     "Alt",
     "AltGraph",
     "Control",
@@ -45,7 +45,7 @@ export function useHasPhysicalKeyboard() {
     "F12",
   ]);
 
-  useEventListener(window, "keydown", (e: KeyboardEvent) => {
+  useEventListener(window, "keydown", (e) => {
     if (desktopOnlyKeySet.has(e.key)) {
       sawDesktopOnlyKey.value = true;
     }

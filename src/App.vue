@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import HelloWorld from "./components/HelloWorld.vue";
+import { useHasPhysicalKeyboard } from "./useHasPhysicalKeyboard";
 
 const {
   hasPhysicalKeyboard, // boolean (heuristic)
